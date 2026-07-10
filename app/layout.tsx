@@ -12,6 +12,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://connexusmedsupplies.com'),
   title: 'Connexus Medical Supplies | Quality Healthcare Solutions',
   description: 'Trusted medical equipment supplier in Sheridan, Wyoming. Quality medical equipment and healthcare solutions for clinical excellence and better patient care.',
   keywords: ['medical supplies', 'healthcare', 'medical equipment', 'Sheridan Wyoming', 'Connexus Medical'],
