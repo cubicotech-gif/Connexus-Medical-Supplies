@@ -69,7 +69,7 @@ export async function uploadImage(slot: ImageSlot, file: File): Promise<{ url: s
       return { url: null, error: 'Storage bucket "site-images" not found. Create it in Supabase Dashboard → Storage → New Bucket (name: site-images, public: ON).' }
     }
     if (error.message?.includes('policy') || error.message?.includes('security')) {
-      return { url: null, error: 'Permission denied. Run the storage policies SQL in Supabase SQL Editor (see supabase-storage-policies.sql).' }
+      return { url: null, error: 'Permission denied. Run supabase-setup.sql in the Supabase SQL Editor to create the bucket and storage policies.' }
     }
     if (error.message?.includes('mime') || error.message?.includes('type')) {
       return { url: null, error: 'File type not allowed. Use PNG, JPG, WEBP, SVG, or GIF.' }

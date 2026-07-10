@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { usePathname } from 'next/navigation'
@@ -19,7 +19,7 @@ export function Navbar() {
   const [logoError, setLogoError] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [lastScrollY, setLastScrollY] = useState(0)
+  const lastScrollY = useRef(0)
   const pathname = usePathname()
   const logo = useSiteImage('logo')
   const showLogo = logo && !logoError
@@ -28,20 +28,15 @@ export function Navbar() {
     const handleScroll = () => {
       const y = window.scrollY
 
-      // Show/hide on scroll direction
-      if (y > lastScrollY && y > 200) {
-        setHidden(true) // scrolling down past 200px — hide
-      } else {
-        setHidden(false) // scrolling up — show
-      }
-
+      // Hide when scrolling down past 200px, show when scrolling up.
+      setHidden(y > lastScrollY.current && y > 200)
       setScrolled(y > 50)
-      setLastScrollY(y)
+      lastScrollY.current = y
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [lastScrollY])
+  }, [])
 
   return (
     <header
